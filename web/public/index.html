@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-Agent Syncer</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <h1>Multi-Agent Syncer</h1>
+      <span id="skill-count" class="badge"></span>
+    </div>
+    <div class="header-right">
+      <button id="btn-show-dirs" class="btn btn-icon" title="Agent directories">&#8505;</button>
+      <button id="btn-refresh" class="btn btn-icon" title="Refresh">&#8635;</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Info bar: status legend + agent quick filters (above tabs) -->
+    <div class="info-bar">
+      <div class="status-legend">
+        <span class="legend-item"><span class="status-icon status-synced legend-icon">&#10003;</span> Synced</span>
+        <span class="legend-item"><span class="status-icon status-external legend-icon">~</span> External</span>
+        <span class="legend-item"><span class="status-icon status-copy legend-icon">&#9679;</span> Copy</span>
+        <span class="legend-item"><span class="status-icon status-missing legend-icon">&#9675;</span> Missing</span>
+      </div>
+      <div class="agent-filter-bar">
+        <div id="agent-chips" class="agent-chips"></div>
+        <div class="agent-filter-actions">
+          <button id="btn-select-all-agents" class="btn btn-secondary btn-sm">Select All</button>
+          <button id="btn-deselect-all-agents" class="btn btn-secondary btn-sm">Deselect All</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent directories info panel -->
+    <div id="dirs-panel" class="dirs-panel hidden">
+      <div class="dirs-panel-header">
+        <span>Agent Skill Directories</span>
+      </div>
+      <div id="dirs-list" class="dirs-list"></div>
+    </div>
+
+    <div class="tabs-bar">
+      <button class="tab active" data-tab="global">Global</button>
+      <button class="tab" data-tab="project">Project</button>
+    </div>
+
+    <!-- Project path bar (only visible in project tab) -->
+    <div id="project-bar" class="project-bar hidden">
+      <div class="project-combobox">
+        <input id="project-path-input" type="text" placeholder="Select or enter project path..." class="search-input search-sm">
+        <button id="btn-toggle-dropdown" class="btn btn-icon btn-sm" title="Show detected projects">&#9662;</button>
+        <div id="project-dropdown" class="project-dropdown hidden"></div>
+      </div>
+      <button id="btn-browse-project" class="btn btn-secondary btn-sm" title="Browse...">&#128193;</button>
+      <button id="btn-load-project" class="btn btn-primary btn-sm">Load</button>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <input id="search" type="text" placeholder="Search skills..." class="search-input">
+      <div class="toolbar-actions">
+        <button id="btn-sync-selected" class="btn btn-primary btn-sm" disabled>Sync Selected</button>
+        <button id="btn-remove-selected" class="btn btn-danger btn-sm" disabled>Remove Selected</button>
+      </div>
+    </div>
+
+    <!-- Content area: detail panel + table -->
+    <div id="loading" class="loading">Loading...</div>
+    <div id="error" class="error hidden"></div>
+    <div id="empty" class="empty hidden">
+      <p id="empty-msg">No skills found</p>
+    </div>
+    <div id="pagination" class="pagination hidden">
+      <span id="page-info" class="page-info"></span>
+      <div class="page-controls">
+        <button id="btn-page-prev" class="btn btn-icon btn-sm" disabled>&laquo;</button>
+        <div id="page-numbers" class="page-numbers"></div>
+        <button id="btn-page-next" class="btn btn-icon btn-sm">&raquo;</button>
+      </div>
+      <select id="page-size" class="page-size-select">
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+        <option value="all">All</option>
+      </select>
+    </div>
+    <div id="content-area" class="hidden">
+      <div class="table-wrapper">
+        <table id="matrix">
+          <thead><tr><th class="skill-name-col"></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-container"></div>
+  <script src="/app.mjs"></script>
+</body>
+</html>
