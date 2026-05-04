@@ -1,8 +1,14 @@
 # Multi-Agent Syncer
 
+![MIT License](https://img.shields.io/badge/license-MIT-blue) ![Version](https://img.shields.io/badge/version-1.0.0-green) ![Agents](https://img.shields.io/badge/agents-16+-purple)
+
 跨 AI 编程 Agent 平台同步 Skills，从中央仓库一键管理。
 
 一套 Skills 同时服务于 Claude Code、Cursor、Gemini CLI、Codex CLI、Windsurf 等 16+ 个 Agent —— 通过符号链接实现零重复、零副本。
+
+<p align="center">
+  <img src="assets/dashboard.png" alt="Multi-Agent Syncer Web Dashboard" width="720">
+</p>
 
 ## 工作原理
 
