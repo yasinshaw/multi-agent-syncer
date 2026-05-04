@@ -1,32 +1,32 @@
 # Multi-Agent Syncer
 
-Sync skills across AI coding agent platforms from a central repository.
+跨 AI 编程 Agent 平台同步 Skills，从中央仓库一键管理。
 
-Use one set of skills across Claude Code, Cursor, Gemini CLI, Codex CLI, Windsurf, and 10+ other agents — via symlink. No duplication, no stale copies.
+一套 Skills 同时服务于 Claude Code、Cursor、Gemini CLI、Codex CLI、Windsurf 等 16+ 个 Agent —— 通过符号链接实现零重复、零副本。
 
-## How It Works
+## 工作原理
 
 ```
-~/.agents/skills/           ← Central repository (source of truth)
-  ├── tavily-search/        ← Each skill is a directory with a SKILL.md
+~/.agents/skills/           ← 中央仓库（唯一数据源）
+  ├── tavily-search/        ← 每个 Skill 是一个含 SKILL.md 的目录
   ├── hookify/
-  └── multi-agent-syncer/   ← This tool
+  └── multi-agent-syncer/   ← 本工具
 
-~/.claude/skills/           ← Claude Code reads from here
-  ├── tavily-search → ~/.agents/skills/tavily-search    (symlink)
-  └── hookify → ~/.agents/skills/hookify                (symlink)
+~/.claude/skills/           ← Claude Code 读取此目录
+  ├── tavily-search → ~/.agents/skills/tavily-search    (符号链接)
+  └── hookify → ~/.agents/skills/hookify                (符号链接)
 
-~/.cursor/skills/           ← Cursor reads from here
-  ├── tavily-search → ~/.agents/skills/tavily-search    (symlink)
-  └── hookify → ~/.agents/skills/hookify                (symlink)
+~/.cursor/skills/           ← Cursor 读取此目录
+  ├── tavily-search → ~/.agents/skills/tavily-search    (符号链接)
+  └── hookify → ~/.agents/skills/hookify                (符号链接)
 ```
 
-Syncing = creating/removing symlinks. The central repo is always the single source of truth.
+同步 = 创建/删除符号链接。中央仓库始终是唯一数据源。
 
-## Supported Agents (16)
+## 支持的 Agent（16 个）
 
-| Agent | User Directory | Project Directory |
-|-------|---------------|-------------------|
+| Agent | 用户级目录 | 项目级目录 |
+|-------|-----------|-----------|
 | Claude Code | `~/.claude/skills/` | `.claude/skills/` |
 | Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
 | Gemini CLI | `~/.gemini/skills/` | `.gemini/skills/` |
@@ -42,70 +42,72 @@ Syncing = creating/removing symlinks. The central repo is always the single sour
 | Kiro | `~/.kiro/skills/` | `.kiro/skills/` |
 | Qoder | `~/.qoder/skills/` | `.qoder/skills/` |
 | Hermes | `~/.hermes/skills/` | `.hermes/skills/` |
-| WorkBuddy | `~/.workbuddy/skills-marketplace/skills/` | _(not supported)_ |
+| WorkBuddy | `~/.workbuddy/skills-marketplace/skills/` | _(不支持)_ |
 
-## Installation
+## 安装
 
 ```bash
 bash <(curl -fsSL https://raw.githubusercontent.com/yasinshaw/multi-agent-syncer/main/install.sh)
 ```
 
-Or manually:
+或手动安装：
 
 ```bash
 git clone https://github.com/yasinshaw/multi-agent-syncer ~/.agents/skills/multi-agent-syncer
 ln -s ~/.agents/skills/multi-agent-syncer ~/.claude/skills/multi-agent-syncer
 ```
 
-## CLI Usage
+## CLI 使用
 
 ```bash
 MANAGER="$HOME/.agents/skills/multi-agent-syncer/lib/manager.sh"
 
-# List all skills
+# 列出所有 Skills
 bash $MANAGER list
 
-# Check sync status across all agents
+# 查看所有 Agent 的同步状态
 bash $MANAGER status
 
-# Sync specific skills to specific agents
+# 同步指定 Skills 到指定 Agent
 bash $MANAGER sync --skills tavily-search,hookify --to claude,cursor,gemini
 
-# Unsync
+# 取消同步
 bash $MANAGER unsync --skills tavily-search --from cursor
 
-# Detect which agents are installed
+# 检测已安装的 Agent
 bash $MANAGER detect
 
-# Project-level sync
+# 项目级同步
 bash $MANAGER sync --skills my-skill --to claude --level project --project /path/to/project
 ```
 
-Status output: `✓` synced · `~` linked (external) · `●` copy · `○` missing
+状态标识：`✓` 已同步 · `~` 外部链接 · `●` 本地副本 · `○` 未安装
 
 ## Web Dashboard
 
-A browser-based UI for visual skill management.
+浏览器可视化管理界面。
 
 ```bash
-cd ~/.agents/skills/multi-agent-syncer/web
-pnpm install
-node server.mjs
+# 首次使用需安装依赖
+cd ~/.agents/skills/multi-agent-syncer/web && pnpm install
+
+# 启动（自动使用当前项目目录）
+node ~/.agents/skills/multi-agent-syncer/web/server.mjs --project "$PWD"
 ```
 
-Open `http://localhost:3457`.
+打开 `http://localhost:3457`，按 `Ctrl+C` 停止。
 
-Features:
-- Sync matrix view (skills x agents)
-- Click to toggle individual sync status
-- Bulk sync/unsync with selection
-- Search and filter skills
-- Global and project-level views
-- Project path auto-detection
+功能：
+- 同步矩阵视图（Skills × Agents）
+- 点击切换单个同步状态
+- 批量同步/取消同步
+- 搜索和筛选 Skills
+- 用户级和项目级视图切换
+- 自动检测项目路径，支持手动选择
 
-## Use as a Claude Code Skill
+## 作为 Claude Code Skill 使用
 
-After installation, invoke via `/multi-agent-syncer` in Claude Code:
+安装后在 Claude Code 中通过 `/multi-agent-syncer` 调用：
 
 - "sync tavily-search to cursor and gemini"
 - "show sync status"

@@ -7,16 +7,21 @@ import os from 'os'
 import { execSync } from 'child_process'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const HOME = os.homedir()
+const CENTRAL_REPO = path.join(HOME, '.agents', 'skills')
 const app = express()
 const PORT = process.env.PORT || 3457
 const projectIdx = process.argv.indexOf('--project')
-const DEFAULT_PROJECT = projectIdx !== -1 ? process.argv[projectIdx + 1] : ''
+function resolveDefaultProject() {
+  if (projectIdx !== -1) return process.argv[projectIdx + 1]
+  const cwd = process.cwd()
+  if (cwd === HOME || cwd === __dirname || cwd === CENTRAL_REPO) return ''
+  return cwd
+}
+const DEFAULT_PROJECT = resolveDefaultProject()
 
 app.use(express.json())
 app.use(express.static(path.join(__dirname, 'public')))
-
-const HOME = os.homedir()
-const CENTRAL_REPO = path.join(HOME, '.agents', 'skills')
 const METADATA_FILE = path.join(CENTRAL_REPO, '.metadata.json')
 
 let metadataCache = null

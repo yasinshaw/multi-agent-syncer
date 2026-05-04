@@ -71,10 +71,10 @@ cd ~/.agents/skills/multi-agent-syncer/web && pnpm install
 ### Launch
 
 ```bash
-cd ~/.agents/skills/multi-agent-syncer/web && node server.mjs --project /path/to/project
+node ~/.agents/skills/multi-agent-syncer/web/server.mjs --project "$PWD"
 ```
 
-If no `--project` is specified, defaults to the current working directory.
+`$PWD` is the current project directory. Omit `--project` to start without a default project (user can select in the UI).
 
 Opens at `http://localhost:3457`. Press `Ctrl+C` to stop.
 
